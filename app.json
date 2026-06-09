@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Elixir Gold",
+    "slug": "elixir-gold",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "elixirgold",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/images/icon.png",
+      "bundleIdentifier": "com.elixirgold.app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "package": "com.elixirgold",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png",
+      "shortName": "Elixir Gold",
+      "name": "Elixir Gold"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "android": {
+            "image": "./assets/images/splash-icon.png",
+            "imageWidth": 76
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-image"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "siteConfig": {
+        "api": {
+          "citiesUrl": "https://elixirgold-client-re34.vercel.app/api/cities",
+          "commoditiesUrl": "https://elixirgold-client-re34.vercel.app/api/commodities",
+          "carouselUrl": "https://elixirgold-client-re34.vercel.app/api/carousel",
+          "streamUrl": "https://bcast.kanhajewellers.in:7768/VOTSBroadcastStreaming/Services/xml/GetLiveRateByTemplateID/kanha",
+          "refreshMs": 1000
+        },
+        "auth": {
+          "loginUrl": "https://elixirgold-client-re34.vercel.app/api/auth/login",
+          "registerUrl": "https://elixirgold-client-re34.vercel.app/api/auth/register",
+          "meUrl": "https://elixirgold-client-re34.vercel.app/api/auth/me",
+          "logoutUrl": "https://elixirgold-client-re34.vercel.app/api/auth/logout"
+        },
+        "admin": {
+          "url": "https://elixirgold-client-re34.vercel.app/admin"
+        },
+        "commodityMapping": {
+          "indianGoldId": 2753,
+          "indianSilverId": 2754
+        }
+      },
+      "router": {},
+      "eas": {
+        "projectId": "c6612c80-c28d-4645-ba7c-208be540b93c"
+      }
+    },
+    "owner": "gouravindoriya",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/c6612c80-c28d-4645-ba7c-208be540b93c"
+    }
+  }
+}

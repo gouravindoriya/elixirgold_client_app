@@ -1,15 +1,15 @@
 {
   "expo": {
-    "name": "Elixir Gold",
-    "slug": "elixir-gold",
-    "version": "1.0.0",
+    "name": "Goldberry",
+    "slug": "goldberry",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "elixirgold",
+    "scheme": "goldberry",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/images/icon.png",
-      "bundleIdentifier": "com.elixirgold.app",
+      "bundleIdentifier": "com.goldberry.app",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -21,14 +21,14 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "package": "com.elixirgold.myapp",
+      "package": "com.goldberry.app",
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png",
-      "shortName": "Elixir Gold",
-      "name": "Elixir Gold"
+      "shortName": "Goldberry",
+      "name": "Goldberry"
     },
     "plugins": [
       "expo-router",
@@ -74,10 +74,10 @@
       },
       "router": {},
       "eas": {
-        "projectId": "c6612c80-c28d-4645-ba7c-208be540b93c"
+        "projectId": "211cd885-7e27-4afe-a1d5-a85e63357b56"
       }
     },
-    "owner": "gouravindoriya",
+    "owner": "gouravs-organization",
     "runtimeVersion": {
       "policy": "appVersion"
     },

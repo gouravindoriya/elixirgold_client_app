@@ -26,12 +26,7 @@ function AppShell() {
         <StatusBar style="light" />
         <View style={styles.loadingScreen}>
           <View style={styles.loadingBrand}>
-            <Image
-              source={require('@/assets/logo.png')}
-              alt={siteConfig.name}
-              style={styles.loadingLogo}
-              contentFit="contain"
-            />
+            
             <ThemedText type="subtitle" style={styles.loadingBrandText}>
               {siteConfig.name}
             </ThemedText>
@@ -55,12 +50,7 @@ function AppShell() {
       <SafeAreaView edges={['top']} style={[styles.headerSafeArea, { backgroundColor: theme.background }]}>
         <View style={styles.headerContainer}>
           <View style={styles.brandLink}>
-            <Image
-              source={require('@/assets/logo.png')}
-              alt={siteConfig.name}
-              style={styles.brandLogo}
-              contentFit="contain"
-            />
+            
             <ThemedText type="subtitle" style={styles.brandName}>
               {siteConfig.name}
             </ThemedText>

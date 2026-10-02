@@ -49,8 +49,12 @@ function AppShell() {
       <StatusBar style="light" />
       <SafeAreaView edges={['top']} style={[styles.headerSafeArea, { backgroundColor: theme.background }]}>
         <View style={styles.headerContainer}>
+
+
+           <View style={styles.brandLogoPlaceholder}>
+               <Image source={require('@/assets/images/goldberry.png')} style={styles.brandLogo} />
+            </View>
           <View style={styles.brandLink}>
-            
             <ThemedText type="subtitle" style={styles.brandName}>
               {siteConfig.name}
             </ThemedText>
@@ -70,7 +74,7 @@ function AppShell() {
         </View>
       </SafeAreaView>
 
-      <AnimatedSplashOverlay />
+      {/* <AnimatedSplashOverlay /> */}
       <AppTabs />
     </ThemeProvider>
   );
@@ -89,11 +93,13 @@ export default function TabLayout() {
 const styles = StyleSheet.create({
   headerSafeArea: {
     backgroundColor: 'black',
+   
+
   },
   headerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: Spacing.three,
+    paddingTop: Spacing.four,
     paddingHorizontal: Spacing.four,
     width: '100%',
     maxWidth: MaxContentWidth,
@@ -105,9 +111,22 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     gap: Spacing.four,
   },
-  brandLogo: {
-    width: 140,
+  brandLogoPlaceholder:{
+    width: 100,
     height: 40,
+    backgroundColor: 'white',
+    borderRadius: 6,
+    borderWidth: 1,
+    borderColor: '#c7a966',
+    borderCurve: 'continuous',
+     padding: 6,
+  },
+  brandLogo: {
+    height: "100%",
+    width: "100%",
+   
+   
+
   },
   brandName: {
     fontSize: 18,
@@ -115,6 +134,9 @@ const styles = StyleSheet.create({
     color: AccentColors.gold,
     fontWeight: '600',
     letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingBottom: 0,
+    textAlignVertical: 'center',
   },
   
   loadingScreen: {

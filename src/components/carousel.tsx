@@ -1,12 +1,12 @@
 import { Image } from 'expo-image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-    Pressable,
-    ScrollView,
-    StyleSheet,
-    Text,
-    useWindowDimensions,
-    View,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
 } from 'react-native';
 
 import { fetchCarouselImages } from '@/services/carousel-service';
@@ -130,6 +130,7 @@ const Carousel = ({ images = [], autoSlide = true, interval = 2000 }: CarouselPr
         decelerationRate="fast"
         snapToInterval={slideWidth}
         snapToAlignment="start"
+        style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         onMomentumScrollEnd={(event) => {
           const nextIndex = Math.round(event.nativeEvent.contentOffset.x / slideWidth);
@@ -138,10 +139,14 @@ const Carousel = ({ images = [], autoSlide = true, interval = 2000 }: CarouselPr
       >
         {resolvedImages.map((img, index) => (
           <View key={`${img}-${index}`} style={[styles.slide, { width: slideWidth, height: slideHeight }]}>
-            <Image source={img} style={styles.image} contentFit="cover" transition={200} />
+            <View style={styles.imageFrame}>
+              <Image source={img} style={styles.image} contentFit="fill" transition={200} />
+            </View>
           </View>
         ))}
       </ScrollView>
+
+      <View pointerEvents="none"  />
 
       {hasMultipleSlides ? (
         <>
@@ -181,22 +186,42 @@ const styles = StyleSheet.create({
   container: {
     alignSelf: 'center',
     borderRadius: 14,
-    overflow: 'hidden',
+    overflow:'hidden',
     backgroundColor: '#101828',
+    borderColor: '#c7a966',
+    borderWidth: 1,
+    borderCurve: 'continuous',
+    width: '100%',
+    height: 180,
+    position: 'relative',
+    
   },
   scrollContent: {
-    alignItems: 'stretch',
+    alignItems: 'center',
+  },
+  scrollView: {
+    borderRadius: 14,
+    overflow: 'hidden',
+    width: '100%',
   },
   slide: {
+    borderRadius: 14,
     overflow: 'hidden',
     backgroundColor: '#101828',
+  },
+  imageFrame: {
+    flex: 1,
+    borderRadius: 14,
+    overflow: 'hidden',
+
   },
   image: {
     width: '100%',
     height: '100%',
+    borderRadius: 14,
+    
   },
   controls: {
-    ...StyleSheet.absoluteFillObject,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

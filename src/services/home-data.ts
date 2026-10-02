@@ -26,12 +26,12 @@ export function buildRateCards(args: {
 
   return [
     {
-      title: 'Indian Gold',
+      title: 'Gold Indian',
       value: `₹ ${formatValue(indianGoldRaw)}`,
       rawValue: indianGoldRaw,
     },
     {
-      title: 'Indian Silver',
+      title: 'Silver Indian',
       value: `₹ ${formatValue(indianSilverRaw)}`,
       rawValue: indianSilverRaw,
     },

@@ -8,6 +8,7 @@ import { CitySelector } from '@/components/city-selector';
 import { FullWidthPriceCard } from '@/components/full-width-price-card';
 import { Marquee } from '@/components/marquee';
 import { PriceCard } from '@/components/price-card';
+import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useCities } from '@/hooks/use-cities';
@@ -25,7 +26,7 @@ export default function HomeScreen() {
     [cities, selectedCityId]
   );
 
-  const { rateCards, bcastRateCards } = useRates(selectedCity);
+  const { rateCards, bcastRateCards, lastUpdated } = useRates(selectedCity);
   const { metals } = useMetals();
   const firstRateCards = rateCards.slice(0, 2);
   const remainingRateCards = rateCards.slice(2, 4);
@@ -59,6 +60,17 @@ export default function HomeScreen() {
           style={styles.scrollView}
           contentContainerStyle={styles.scrollContent}
           showsVerticalScrollIndicator={false}>
+          {lastUpdated && (
+            <View style={styles.lastUpdatedCard}>
+              <ThemedText type="small" themeColor="textSecondary" style={styles.lastUpdated}>
+                Last updated: {lastUpdated.toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  second: '2-digit',
+                })}
+              </ThemedText>
+            </View>
+          )}
           <ViewShot ref={shareShotRef} style={styles.shareShot} options={{ format: 'jpg', quality: 0.92 }}>
             <View style={styles.mainContent}>
               <View style={styles.bcastRow}>
@@ -72,6 +84,7 @@ export default function HomeScreen() {
                   />
                 ))}
               </View>
+
 
               <View style={styles.cardsGrid}>
                 {firstRateCards.map((card) => (
@@ -106,11 +119,13 @@ export default function HomeScreen() {
                     />
                   ))}
                 </View>
+              
             </View>
           </ViewShot>
+          
 
           <Carousel />
-
+        
           <Marquee />
         </ScrollView>
       </SafeAreaView>
@@ -120,21 +135,25 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    height: '100%',
+    flex:1,
     justifyContent: 'flex-start',
     flexDirection: 'row',
     backgroundColor: 'black',
+
   },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    paddingVertical: 0,
+    paddingHorizontal: Spacing.three,
+
     alignSelf: 'center',
     width: '100%',
+  
   },
   scrollView: {
     flex: 1,
     width: '100%',
+
   },
   scrollContent: {
     flexGrow: 1,
@@ -142,6 +161,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     minHeight: '100%',
     paddingVertical: Spacing.two,
+    //  
   },
   mainContent: {
     flexGrow: 1,
@@ -200,6 +220,28 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
     gap: Spacing.two,
     paddingBottom: Spacing.two,
+  },
+  lastUpdated: {
+
+
+    lineHeight: 20,
+    color: '#d2b87f',
+    letterSpacing: 0.1,
+    textTransform: 'uppercase',
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  lastUpdatedCard: {
+    alignSelf: 'stretch',
+    alignItems: 'flex-start',
+    marginBottom: Spacing.two,
+    borderRadius: Spacing.three,
+    borderWidth: 1,
+    borderColor: '#5a4a2b',
+    padding: Spacing.three,
+    backgroundColor: '#171717',
+    gap: Spacing.one,
+    
   },
   bcastRow: {
     flexDirection: 'row',

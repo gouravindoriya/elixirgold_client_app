@@ -180,12 +180,12 @@ export function useRates(selectedCity: CityOption | undefined): RateCardsData {
   const bcastRateCards = useMemo(
     () => [
       {
-        title: 'GOLD',
+        title: 'GOLD SPOT',
         rawValue: findBcastBuy(rates, '2750', /gold\s*comex|comex\s*gold/i),
         currency: '$',
       },
       {
-        title: 'SILVER',
+        title: 'SILVER SPOT',
         rawValue: findBcastBuy(rates, '2751', /silver\s*comex|comex\s*silver/i),
         currency: '$',
       },

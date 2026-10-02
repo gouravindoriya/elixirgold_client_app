@@ -8,7 +8,7 @@ import { ThemedText } from './themed-text';
 export function Marquee() {
   const marqueeTranslateX = useRef(new Animated.Value(0)).current;
   const [marqueeTrackWidth, setMarqueeTrackWidth] = useState(0);
-  const message = 'Welcome to Elixir Gold';
+  const message = 'welcome to GoldBerry';
 
   useEffect(() => {
     if (marqueeTrackWidth <= 0) {
@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 0 },
     elevation: 2,
+    marginVertical: Spacing.three,
   },
   marqueeFade: {
     position: 'absolute',

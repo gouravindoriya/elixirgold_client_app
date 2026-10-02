@@ -25,7 +25,7 @@ export type SiteConfig = {
 const baseurl='https://elixirgold-client-re34.vercel.app/api/'
 
 export const siteConfig: SiteConfig = {
-  name: 'Elixir Gold',
+  name: 'GoldBerry',
   websiteUrl:'https://elixirgold-client-re34.vercel.app',
   apiBaseUrl: baseurl,
   api: {
